@@ -1,0 +1,16 @@
+# default color/style could be added later
+
+# zones: # Stretch goal for later
+#   enable_region_scaling: true
+#   default_health_multiplier: 1.0
+#   default_damage_multiplier: 1.0
+#   default_points_multiplier: 1.0
+#   default_spawn_rate_multiplier: 1.0
+#   default_chest_luck_multiplier: 1.0
+# luck modifier should just add weight... something like base_roll_weight: 20
+
+gameplay: # Stretch goal later
+  bossbar_enabled: true
+  reset_chest_on_disconnect: true
+  reset_chest_on_world_change: true
+#  hitlist_system_enabled: false

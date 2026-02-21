@@ -1,0 +1,41 @@
+chests:
+  globals:
+    lifetime_ticks: 1200
+    lootable_after_ticks: 100
+    despawn_when_empty: true
+    spawn_sound: CHEST_OPEN
+    break_sound: CHEST_CLOSE
+    particle_animation: OSCILLATING
+    # fireworks: Elite+ chests could spawn fireworks (stretch goal)
+
+  rarities:
+    BASIC:
+      spawn_sound: BELL
+      break_sound: ITEM_PICKUP
+      # optional override for roll chance
+      roll_weight: 50
+    ELITE:
+      spawn_sound: CHIME
+      break_sound: ITEM_PICKUP
+      roll_weight: 30
+      # fireworks: optional
+    LEGENDARY:
+      spawn_sound: NOTE_BLOCK_PLING
+      break_sound: ITEM_PICKUP
+      roll_weight: 20
+    GODLY:
+      spawn_sound: ENTITY_EXPERIENCE_ORB_PICKUP
+      break_sound: ITEM_PICKUP
+      roll_weight: 10
+    HEROIC:
+      spawn_sound: ENTITY_LEVELUP
+      break_sound: ITEM_PICKUP
+      roll_weight: 3
+    MYTHIC:
+      spawn_sound: ENTITY_PLAYER_LEVELUP
+      break_sound: ITEM_PICKUP
+      roll_weight: 1
+    CELESTIAL:
+      spawn_sound: ENDER_DRAGON_ROAR
+      break_sound: ITEM_PICKUP
+      roll_weight: 0

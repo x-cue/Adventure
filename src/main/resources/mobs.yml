@@ -1,0 +1,105 @@
+# Base mob definitions by rarity
+mobs:
+  globals:
+    glow: true               # Most mobs glow, individual rarities can override
+    spawn_sound: BELL        # Default spawn sound for mobs
+    captain_loot_weight_modifier: 1.0 # **ADDITIVE** Added to the RNG's roll for all captain loot (applied to per-rarity weight_modifier)
+    captain_loot_count: 5 # Number of loot items that killing a captain should give the player
+    captain_spawn_chance: 0.5 # Default chance of a captain spawning in a group
+
+  rarities:
+    BASIC:
+      health: 20
+      damage: 2
+      points: 1
+      glow: false       # Default can be true globally; here overridden if needed
+      spawn:
+        method: GROUP
+        min: 5
+        max: 10
+      captain_loot:
+        rarities: [ BASIC ]          # Which rarities to pull from
+        weight_modifier: 1.0         # Multiplier for item quality
+      custom_effects: [ ]           # List of custom debuffs or status effects
+
+    ELITE:
+      health: 40
+      damage: 4
+      points: 2
+      glow: false
+      spawn:
+        method: GROUP
+        min: 4
+        max: 7
+      captain_loot:
+        rarities: [ ELITE ]
+      custom_effects: [ ]
+
+    LEGENDARY:
+      health: 80
+      damage: 8
+      points: 3
+      spawn:
+        method: GROUP
+        min: 4
+        max: 6
+        captain_chance: 0.5
+      captain_loot:
+        rarities: [ LEGENDARY ]
+
+    GODLY:
+      health: 120
+      damage: 12
+      points: 5
+      spawn:
+        method: GROUP
+        min: 2
+        max: 6
+      captain_loot:
+        rarities: [ GODLY ]
+
+    HEROIC:
+      health: 150
+      damage: 16
+      points: 25
+      spawn:
+        method: GROUP
+        min: 2
+        max: 5
+      captain_loot:
+        item_count: 2
+        rarities: [ HEROIC ]
+
+    MYTHIC:
+      health: 200
+      damage: 20
+      points: 50
+      spawn:
+        method: GROUP
+        min: 2
+        max: 5
+      captain_loot:
+        item_count: 1
+        rarities: [ MYTHIC ]
+
+    CELESTIAL:
+      health: 150
+      damage: 8
+      points: 150
+      spawn:
+        method: OVERRIDE_SINGLE      # could also support ADD_SINGLE in the future
+        chance: 0.001
+        sound: ENDER_DRAGON_ROAR
+      captain_loot:
+        item_count: 0
+        rarities: [ ]
+      custom_effects:
+        - POISON2 # When implementing, will need to provide chance, length, and level (1-2)
+        - BLINDNESS
+        - SLOWNESS2
+        - BITE
+
+# Different spawn methods...
+# OVERRIDE_SINGLE or ADD_SINGLE
+# chance: <probablility it will happen for every mob group spawned>
+# sound: sound it makes...

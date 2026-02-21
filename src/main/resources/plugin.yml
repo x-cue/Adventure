@@ -1,0 +1,7 @@
+name: Adventure
+version: '1.0-SNAPSHOT'
+main: me.xcue.Adventure
+api-version: '1.21'
+prefix: Adventure
+authors: [ xCue ]
+description: Create a custom adventure, tailored to the needs of your server!

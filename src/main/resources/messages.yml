@@ -1,0 +1,9 @@
+messages:
+  bossbar:
+    progress: "{rarity_color}{rarity} Chest: {progress}/{threshold}"
+#  chest:
+#    cannot_loot: "You cannot loot %{player}'s chest."
+#    loot_received: "You received %{item_count} items!"
+#  mobs:
+#    captain_slain: "You have slain a %{rarity} mob!"
+#    captain_loot: "+ {item}"

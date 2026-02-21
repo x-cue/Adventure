@@ -1,0 +1,15 @@
+rarities:
+  BASIC: #Particles starts here
+    color: WHITE
+  ELITE: #Fireworks starts here
+    color: LIGHT_BLUE
+  LEGENDARY: #MOBS DO GLOW
+    color: GOLD
+  GODLY:
+    color: RED
+  HEROIC:
+    color: PINK
+  MYTHIC:
+    color: DARK_PURPLE
+  CELESTIAL:
+    color: LIGHT_GREEN # Special, but doesn't really matter...
