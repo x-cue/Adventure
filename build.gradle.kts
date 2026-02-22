@@ -27,6 +27,15 @@ tasks {
         // Your plugin's jar (or shadowJar if present) will be used automatically.
         minecraftVersion("1.21")
     }
+
+    jar {
+        finalizedBy("shadowJar")
+    }
+
+    shadowJar {
+        archiveClassifier.set("")
+        minimize()
+    }
 }
 
 val targetJavaVersion = 21

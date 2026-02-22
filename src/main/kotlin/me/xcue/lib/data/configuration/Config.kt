@@ -1,5 +1,6 @@
 package me.xcue.lib.data.configuration
 
+import me.xcue.config.get
 import me.xcue.lib.data.configuration.sources.ConfigSource
 
 class Config {

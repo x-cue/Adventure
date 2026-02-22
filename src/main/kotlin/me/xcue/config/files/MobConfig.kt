@@ -20,34 +20,8 @@ class MobConfig(config: Config, private val rarityConfig: RarityConfig) : Config
     var byRarity = mapOf<String, MobStats>()
         private set
 
-
-    /*
-      globals:
-    glow: true               # Most mobs glow, individual rarities can override
-    spawn_sound: BELL        # Default spawn sound for mobs
-    captain_loot_weight_modifier: 1.0 # Added to the RNG's roll for all captain loot (applied to per-rarity weight_modifier)
-    captain_loot_count: 5 # Number of loot items that killing a captain should give the player
-    default_captain_chance: 0.5 # Default chance of a captain spawning in a group
-    CELESTIAL:
-      health: 150
-      damage: 8
-      points: 150
-      spawn:
-        method: OVERRIDE_SINGLE      # could also support ADD_SINGLE in the future
-        chance: 0.001
-        sound: ENDER_DRAGON_ROAR
-      captain_loot:
-        item_count: 0
-        rarities: [ ]
-      custom_effects:
-        - POISON2 # When implementing, will need to provide chance, length, and level (1-2)
-        - BLINDNESS
-        - SLOWNESS2
-        - BITE
-    */
     var globals: MobGlobals = MobGlobals()
         private set
-
 
     override fun load() {
         globals = MobGlobals(

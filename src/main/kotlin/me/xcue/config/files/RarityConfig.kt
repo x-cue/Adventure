@@ -16,13 +16,14 @@ class RarityConfig(config: Config) : ConfigModel(config) {
         private set
 
     override fun load() {
-        val rarityMap = config.getOrDefault("rarities", mapOf<String, String>())
+        val rarityMap = config.getOrDefault("rarities", mapOf<String, Any>())
         rarities = rarityMap.keys.map { it.uppercase() }.toSet()
 
         val newColors = mutableMapOf<String, NamedTextColor>()
-        for (entry in rarityMap.entries) {
-            val color = NamedTextColor.NAMES.valueOr(entry.value.uppercase(), NamedTextColor.BLACK)
-            newColors[entry.key.uppercase()] = color
+        for (rarity in rarityMap.keys) {
+            val upperColor = config.getOrDefault("rarities.$rarity.color", "BLACK").uppercase()
+            val color = NamedTextColor.NAMES.valueOr(upperColor, NamedTextColor.BLACK)
+            newColors[rarity] = color
         }
 
         rarityColors = newColors

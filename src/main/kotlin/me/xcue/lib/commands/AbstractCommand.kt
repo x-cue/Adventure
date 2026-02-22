@@ -49,5 +49,10 @@ abstract class AbstractCommand(
 
     abstract fun execute(sender: CommandSender, args: Array<String>): CommandResult
 
+    /**
+     * Lowest-level of command completion. Should either return an empty list, or specific args that do not map to sub-commands.
+     */
     abstract fun tabComplete(sender: CommandSender, args: Array<String>): List<String>
+
+    abstract fun getUsageMsg(): Component
 }

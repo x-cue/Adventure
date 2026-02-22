@@ -2,6 +2,7 @@ package me.xcue.config
 
 import me.xcue.config.files.ChestConfig
 import me.xcue.config.files.GlobalConfig
+import me.xcue.config.files.MessagesConfig
 import me.xcue.config.files.MobConfig
 import me.xcue.config.files.RarityConfig
 import me.xcue.lib.data.configuration.Config
@@ -36,6 +37,7 @@ class ConfigManager(plugin: JavaPlugin) {
         config.addSource(FileConfigSource("messages.yml", plugin))
     }
 
+    val messages = MessagesConfig(config)
     val globals = GlobalConfig(config)
     val rarities = RarityConfig(config)
     val chests = ChestConfig(config, rarities)
@@ -44,6 +46,8 @@ class ConfigManager(plugin: JavaPlugin) {
     fun reload() {
         AdventureLog.info("Loading config values into memory...")
         config.reload()
+        AdventureLog.info("Loading messages...")
+        messages.load()
         AdventureLog.info("Loading globals...")
         globals.load()
         AdventureLog.info("Loading rarities...")

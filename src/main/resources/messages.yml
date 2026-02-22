@@ -1,9 +1,16 @@
 messages:
   bossbar:
     progress: "{rarity_color}{rarity} Chest: {progress}/{threshold}"
-#  chest:
-#    cannot_loot: "You cannot loot %{player}'s chest."
-#    loot_received: "You received %{item_count} items!"
-#  mobs:
-#    captain_slain: "You have slain a %{rarity} mob!"
-#    captain_loot: "+ {item}"
+  #  chest:
+  #    cannot_loot: "You cannot loot %{player}'s chest."
+  #    loot_received: "You received %{item_count} items!"
+  #  mobs:
+  #    captain_slain: "You have slain a %{rarity} mob!"
+  #    captain_loot: "+ {item}"
+  commands:
+    permission: "&cYou do not have permission to do that."
+    sender: "&cYou cannot execute the command from your current context."
+    usage: "&f/adventure <reload>"
+    reload:
+      success: "&aReloaded the <#000FFF>plugin!"
+      usage: "&f/adventure reload"

@@ -12,7 +12,7 @@ data class CommandConfig(
     /**
      * Whether OP players can execute it without the specific permission node
      */
-    val allowOpOverride: Boolean = false,
+    val allowOpOverride: Boolean = true,
 
     /**
      * Minimum arguments required

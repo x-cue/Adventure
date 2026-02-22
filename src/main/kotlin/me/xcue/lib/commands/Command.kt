@@ -45,14 +45,14 @@ abstract class Command(
         if (trimmedArgs.size < finalCmd.configData.minArgs ||
             trimmedArgs.size > finalCmd.configData.maxArgs
         ) {
-            send(sender, getUsageMsg())
+            send(sender, finalCmd.getUsageMsg())
             return false
         }
 
         return when (finalCmd.execute(sender, trimmedArgs)) {
             CommandResult.SUCCESS -> true
             CommandResult.USAGE -> {
-                send(sender, getUsageMsg()); false
+                send(sender, finalCmd.getUsageMsg()); false
             }
 
             CommandResult.PERMISSION -> {
@@ -69,9 +69,8 @@ abstract class Command(
 
     protected abstract fun getPermissionMsg(): Component
     protected abstract fun getInvalidSenderMsg(): Component
-    protected abstract fun getUsageMsg(): Component
 
-    override fun tabComplete(sender: CommandSender, args: Array<String>): List<String> {
+    override fun onTabComplete(sender: CommandSender, cmd: Command, label: String, args: Array<String>): List<String> {
         if (!hasPermission(sender)) return emptyList()
 
         val arg1 = args.firstOrNull()?.lowercase() ?: return emptyList()
